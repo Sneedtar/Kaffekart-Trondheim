@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+
+  --color-cream-50: #fdfbf7;
+  --color-cream-100: #f8f3ea;
+  --color-cream-200: #efe5d3;
+  --color-roast-300: #c9a27e;
+  --color-roast-400: #b07c52;
+  --color-roast-500: #8f5b34;
+  --color-roast-600: #744522;
+  --color-roast-700: #5a3419;
+  --color-roast-800: #3f2412;
+  --color-roast-900: #2a170b;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-cream-50);
+  color: var(--color-roast-900);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 96, "SOFT" 50;
+}
+
+/* Prismarkører i kartet */
+.price-marker {
+  background: transparent;
+  border: none;
+}
+.price-marker > div {
+  transform: translate(-50%, -100%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font: 600 12px/1.1 var(--font-sans);
+  font-feature-settings: "tnum" 1;
+  color: #fff;
+  background: var(--color-roast-700);
+  box-shadow: 0 2px 8px rgb(42 23 11 / 0.25);
+  position: relative;
+}
+.price-marker > div::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-bottom: 0;
+  border-top-color: inherit;
+  border-top-color: var(--marker-bg, var(--color-roast-700));
+}
+.price-marker.is-unverified > div {
+  --marker-bg: #fff;
+  background: #fff;
+  color: var(--color-roast-800);
+  border: 1px dashed var(--color-roast-400);
+}
+.price-marker.is-cheapest > div {
+  --marker-bg: #b45309;
+  background: #b45309;
+}
+.price-marker.is-cheapest.is-unverified > div {
+  color: #fff;
+  border: 1px dashed #fde68a;
+}
+.price-marker.is-active > div {
+  outline: 3px solid rgb(176 124 82 / 0.45);
+  z-index: 1000;
+}
+.cafe-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--color-roast-400);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+}
+.user-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #2563eb;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 6px rgb(37 99 235 / 0.2);
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-cream-100);
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgb(42 23 11 / 0.18);
+}
+.leaflet-popup-content {
+  margin: 12px 14px;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}

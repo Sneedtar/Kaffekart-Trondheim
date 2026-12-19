@@ -1,0 +1,30 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API (testfixture – fiktive data, kun for enhetstester)",
+  "elements": [
+    {
+      "type": "node",
+      "id": 1001,
+      "lat": 63.4305,
+      "lon": 10.3951,
+      "tags": { "amenity": "cafe", "name": "Testkafé Sentrum", "addr:street": "Eksempelgata", "addr:housenumber": "1" }
+    },
+    {
+      "type": "way",
+      "id": 2002,
+      "center": { "lat": 63.4291, "lon": 10.4033 },
+      "tags": {
+        "amenity": "cafe",
+        "name": "Testkafé Bakklandet",
+        "addr:street": "Testveien",
+        "addr:housenumber": "3",
+        "addr:postcode": "7013",
+        "addr:city": "Trondheim",
+        "website": "eksempel-kafe.no"
+      }
+    },
+    { "type": "node", "id": 1003, "lat": 63.43, "lon": 10.40, "tags": { "amenity": "cafe" } },
+    { "type": "node", "id": 1004, "lat": 59.91, "lon": 10.75, "tags": { "amenity": "cafe", "name": "Utenfor Trondheim" } },
+    { "type": "node", "id": 1005, "lat": 63.43, "lon": 10.40, "tags": { "disused:amenity": "cafe", "name": "Nedlagt kafé" } }
+  ]
+}

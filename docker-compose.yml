@@ -1,0 +1,57 @@
+# Lokal utvikling: `cp .env.example .env && docker compose up --build`
+# Frontend: http://localhost:3000   API: http://localhost:8080/api/health
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: kaffekart
+      POSTGRES_USER: kaffekart
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kaffekart}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kaffekart -d kaffekart"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://kaffekart:${POSTGRES_PASSWORD:-kaffekart}@db:5432/kaffekart
+      SUBMISSION_SALT: ${SUBMISSION_SALT:-}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      GOOGLE_PLACES_API_KEY: ${GOOGLE_PLACES_API_KEY:-}
+      COLLECTORS_ENABLED: ${COLLECTORS_ENABLED:-true}
+      COLLECTOR_USER_AGENT: ${COLLECTOR_USER_AGENT:-KaffekartTrondheim/0.1}
+      OSM_INTERVAL_HOURS: ${OSM_INTERVAL_HOURS:-24}
+      WEBSITE_INTERVAL_HOURS: ${WEBSITE_INTERVAL_HOURS:-24}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      TRUST_PROXY: "true"
+      RATE_LIMIT_READ_PER_MINUTE: ${RATE_LIMIT_READ_PER_MINUTE:-120}
+      RATE_LIMIT_WRITE_PER_HOUR: ${RATE_LIMIT_WRITE_PER_HOUR:-20}
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        BACKEND_URL: http://backend:8080
+        NEXT_PUBLIC_TILE_URL: ${NEXT_PUBLIC_TILE_URL:-https://tile.openstreetmap.org/{z}/{x}/{y}.png}
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:
